@@ -48,3 +48,9 @@ BC1.2识别DCP后2A输入，PC未知500mA，CDP1.5A；电池侧仍960mA/4.208V�
 补齐FFmpeg/libavcodec/MPV后软件视频和FirefoxHTML5通过，硬件解码未完成：Tegra124 VDE非标准tile布局尚未提供完整格式。
 Noctalia壁纸列表改为专用目录，数据文件安装后缩略图通过。
 CUDA开发libcuda stub的cuInit仅返回-1；真实NVIDIA库依赖旧驱动ABI。Gdev有限Driver API修复代码上传/GPU引用/ARM缓存后257与8193整数计算通过。CUDA6.5libcudart仍error35（驱动版本不足），不能声称完整CUDA运行时支持。
+
+## 3 GB 改装机现场问题
+
+- 高位内存 bank 位于 4 GiB 以上，需要 ARM LPAE 及配套设备树。改变 LPAE 后重新构建完整模块，使用独立内核 release，避免混入旧模块导致 Nouveau 崩溃。见 [内核 Issue](https://github.com/Pisces-Moze/mocha-moze-linux/issues/3)。
+- 报告中热重启曾卡在 Rebooting.，普通冷启动通过。热重启仍需单独复测。
+- 该机 schedutil 空闲仍保持高频，ondemand 对照可降频。见 [调频 Issue](https://github.com/Pisces-Moze/mocha-moze-drivers/issues/3)。短时结果不足以提高默认频率上限。

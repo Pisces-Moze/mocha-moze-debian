@@ -13,3 +13,5 @@
 | 分区和安装 | **3 GiB APP 已验证** | 原型分区扩容、普通启动通过。r8 的 UDA 承载 /home。Windows 预览版的自动驱动绑定和较大容量实体机仍待单独验证。 |
 
 [2026-10-07 状态快照](https://github.com/Pisces-Moze/mocha-moze-debian/blob/7b2bd69a1f76bd248985b5cfd1d20555df951acc/docs/STATUS.md)保留当时的结果。
+
+另有一台 3 GB 改装机报告冷启动、内置扬声器、蓝牙发现与配对及有界 CPU 调频测试通过。见 [社区实测](VALIDATION.md#2026-11-14-3-gb-改装机现场验证)。

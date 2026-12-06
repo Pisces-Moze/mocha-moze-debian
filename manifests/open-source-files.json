@@ -152,7 +152,7 @@
     {
       "repository": "mocha-moze-debian",
       "path": "docs/ISSUES.md",
-      "sha256": "45e7532160de861ed088fce1326c3ec68b4f79f84a478f7f83da951b30921967"
+      "sha256": "601fc7b37cae59a357fc72fd0f3243f22bcca5b1273c835dc377f284e3df3a77"
     },
     {
       "repository": "mocha-moze-debian",
@@ -167,12 +167,12 @@
     {
       "repository": "mocha-moze-debian",
       "path": "docs/STATUS.md",
-      "sha256": "47b312146fa38499d6cd8c066e4fa66fd7982f53f7bf8b8ecf8691b74ea2f57e"
+      "sha256": "e3b4205ac30922e1971b4e153e350a3bb90de8f0b56270a4197ba03ef4a029d5"
     },
     {
       "repository": "mocha-moze-debian",
       "path": "docs/VALIDATION.md",
-      "sha256": "cf8ed06f79e11350038c62e565904f709c968559cf5db334f41b4983025d6298"
+      "sha256": "7ae6241ea59ac4ab70ff442c4e1b66bf5a83b3e8a475d11eef9c3a341c83c3bd"
     },
     {
       "repository": "mocha-moze-debian",
