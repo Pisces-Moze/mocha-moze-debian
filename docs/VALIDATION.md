@@ -28,3 +28,5 @@
 | 启动方式 | 普通冷启动（U-Boot 从 APP 载入） |
 | 实际观察 | 桌面正常；用户确认扬声器发声；手机可搜到并配对 “mocha”；DFLL monitor 与 CPUFreq 请求一致 |
 | 结论范围 | 只覆盖这一台改装机；BT 音频/HID、耳机、麦克风、相机、OTG、休眠未验证 |
+
+来源为 [@xianlly 的实机报告](https://github.com/Pisces-Moze/mocha-moze-debian/pull/2)。该机 1530 MHz 通过 30 秒四核负载，2014/2116 MHz 出现挂起。该结果只适用于这台改装机和短时测试。

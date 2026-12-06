@@ -1,14 +1,22 @@
 # Mocha Moze Debian
 
-> 把 Debian armhf Linux 装到小米平板 1（A0101，代号 Mocha，NVIDIA Tegra124）上的五仓库工程总入口。
+> 把 Debian armhf Linux 装到小米平板 1（A0101，代号 Mocha，NVIDIA Tegra124）上的根文件系统、诊断与开发文档。
 
 [![License: GPL-2.0-only](https://img.shields.io/badge/License-GPL--2.0--only-blue.svg)](LICENSE)
 
+## 安装 r8
+
+下载 [r8 Windows x64 整合包](https://github.com/Pisces-Moze/mocha-moze-flasher/releases/tag/source-candidate-20261121-r8)。r8 候选版为 16 GB Mocha 提供预构建镜像和图形刷机器。APP 固定 3 GiB，UDA 挂载为 `/home`，首次启动直接进入桌面，默认账号和密码均为 `mocha`，登录后可用 `passwd` 修改。刷机会清除 APP、UDA 和 cache，请先备份个人文件。
+
+[Flasher 仓库](https://github.com/Pisces-Moze/mocha-moze-flasher)提供安装步骤、容量兼容说明和历史版本。开发者可从 [r8 源码同步分支](https://github.com/Pisces-Moze/mocha-moze-debian/tree/mocha-r8-sync-20261121)查阅此前的诊断记录。下方手工命令、布局和状态表保留的是 2026-10 的源码开发路线。
+
 ## 简介
+
+项目源码、参数和第三方固件的边界见 [开源审计](docs/OPEN-SOURCE.md)，各组件配置入口见 [参数索引](docs/PARAMETERS.md)。项目自行编写或修改的驱动、引导与运行配置均公开；专有微码及 NVIDIA CUDA 库不冒称开源。
 
 小米平板 1 出厂运行 Android，厂商没有为它提供 Linux 桌面发行版。这个工程整理出一条可复现的安装路线：源码从哪里来、按什么顺序构建、怎样先在内存里临时启动验证，确认无误后再写入内置存储，以及每一级失败之后怎么退回去。
 
-工程拆成五个仓库，本仓库是总入口，负责版本锁定、根文件系统、RAM 引导安装器、分区核对和全部文档，内核、U-Boot 与驱动的源码放在另外四个仓库。当前发布是 2026-10-07 的源码开发快照，不是所有外设都能用的成品安装盘；默认显示与原生显示实验是两条分开的路径。内核人类名称是 mocha moze linux 6.12.111-moze.1，`UTS_RELEASE` 与模块目录用 `6.12.111-moze.1`（空格只出现在项目名称里，不进入 uname），native 实验内核的 release 是 `6.12.111-moze.1-native`。`manifests/repos.lock.json` 里的 `new_brand_end_to_end_tested` 为 `false`：改名之后的完整安装还没有端到端实机验收过。完整安装路线见 [INSTALL.md](docs/INSTALL.md)，首次阅读请同时看 [状态表](docs/STATUS.md) 和 [回退](docs/RECOVERY.md)。
+工程拆成五个仓库，本仓库是总入口，负责版本锁定、根文件系统、RAM 引导安装器、分区核对和全部文档，内核、U-Boot 与驱动的源码放在另外四个仓库。下方手工流程基于 2026-10-07 的源码开发快照，不是所有外设都能用的成品安装盘；默认显示与原生显示实验是两条分开的路径。内核人类名称是 mocha moze linux 6.12.111-moze.1，`UTS_RELEASE` 与模块目录用 `6.12.111-moze.1`（空格只出现在项目名称里，不进入 uname），native 实验内核的 release 是 `6.12.111-moze.1-native`。`manifests/repos.lock.json` 里的 `new_brand_end_to_end_tested` 为 `false`：改名之后的完整安装还没有端到端实机验收过。完整安装路线见 [INSTALL.md](docs/INSTALL.md)，首次阅读请同时看 [状态表](docs/STATUS.md) 和 [回退](docs/RECOVERY.md)。
 
 ## 硬件背景与适用机型
 
@@ -27,7 +35,10 @@
 
 | 仓库 | 负责内容 |
 |---|---|
-| [mocha-moze-debian](https://github.com/Pisces-Moze/mocha-moze-debian) | 总入口、版本锁、rootfs、RAM 引导安装、分区核对和文档 |
+| [mocha-moze-flasher](https://github.com/Pisces-Moze/mocha-moze-flasher) | r8 镜像、Windows 图形安装器及源码构建入口 |
+| [mocha-moze-llm](https://github.com/Pisces-Moze/mocha-moze-llm) | 可选的本地模型工具和部署文档 |
+| [mocha-moze-firmware-private](https://github.com/Pisces-Moze/mocha-moze-firmware-private) | 固件参考档案及校验清单 |
+| [mocha-moze-debian](https://github.com/Pisces-Moze/mocha-moze-debian) | 版本锁、rootfs、RAM 引导安装、分区核对和文档 |
 | [mocha-moze-boot](https://github.com/Pisces-Moze/mocha-moze-boot) | U-Boot 2026.07 覆盖源码、Android 容器、双 DSI 冷启动交接 |
 | [mocha-moze-linux](https://github.com/Pisces-Moze/mocha-moze-linux) | Debian Linux 6.12.111 完整源码基线及 Mocha 修改、配置和 DTS |
 | [mocha-moze-drivers](https://github.com/Pisces-Moze/mocha-moze-drivers) | MIUI 背光/音频移植、固件提取说明、GPU/CUDA 诊断和驱动实验 |
@@ -57,7 +68,7 @@ mocha-workspace/
 | `tools/make-app-image.sh`、`tools/storage.sh` | 前者按 APP 精确字节数生成 ext4 镜像并算哈希；后者在 RAM 安装器里读计划、写 APP/LNX 并回读校验 |
 | `ramdisk/init-install`、`ramdisk/init-emmc` 与 `rootfs/mocha-usb`、`rootfs/mocha-usb.service`、`manifests/*.json` | RAM 安装环境先把 eMMC 锁成只读再起 RNDIS 与 key-only SSH；emmc 模式核对 APP 分区身份后挂载并 switch_root 到 Debian；装进目标系统的 RNDIS 管理网络（`Before=ssh.service`）；源码版本锁与来源记录 |
 
-版本锁和产物哈希是两件事：`repos.lock.json` 固定四个仓库的 commit，`SHA256SUMS` 固定某一次具体构建，前者代替不了后者。本快照锁定的是 boot `7163a222b93ed05ba97e6f0d725bbec348f48938`、linux `a86530c19fbda5d7b70b6cc22d1f8f429cd9ae59`、drivers `2390e8bbe0765b3db9c4656c5e0e957cf4a4f8dc`、desktop `45a1c7360adea09e4ed91cb729a6af891d339e68`。
+版本锁和产物哈希是两件事：`repos.lock.json` 固定四个仓库的 commit，`SHA256SUMS` 固定某一次具体构建，前者代替不了后者。本次锁定的精确 commit 以 manifests/repos.lock.json 为准；不要用文档中曾记录的旧哈希代替版本锁。
 
 ## 部署过程
 
@@ -147,7 +158,9 @@ ssh -i artifacts/developer-key root@172.31.124.2 'sh /tmp/storage.sh write LNX /
 
 默认配置横屏，最小充电界面竖屏并直接画到 framebuffer；装好充电政策与界面后先跑一次限时、可回退的测试，确认按住电源 2 秒能直接进桌面，再启用 `/boot/mocha-charger.enabled`。Wi-Fi 用 `nmcli device wifi connect 'YOUR_SSID' --ask`，密码不写进脚本，固件从合法持有的设备或官方包私有提取后放进对应的 `/lib/firmware`。最后保存四个仓库的 commit、产物 SHA256、`uname`、设备树哈希、冷启动方式、四核是否上线、面板上的真实观察和 journal；历史日志出现时间顺序冲突时，以状态表和后期可复核证据为准。
 
-## 当前状态（2026-10-07）
+## 历史状态快照（2026-10-07）
+
+[r8 实机状态](docs/STATUS.md)记录扬声器、双摄和 VDE 的现状。下表保留早期诊断。
 
 | 子系统 | 实机状态 | 限制 |
 |---|---|---|
@@ -165,19 +178,9 @@ ssh -i artifacts/developer-key root@172.31.124.2 'sh /tmp/storage.sh write LNX /
 
 最近一轮暂停时，平板上跑的是临时 native6-order 内核。此次整理只发布源码和文档，不继续实机调试，也不把实验配置改成默认。
 
-## 未实现与计划
+## 当前待办
 
-| 条目 | 说明 | 出处 |
-|---|---|---|
-| RT5671 音频 | 0x1c 在官方 1.2 V ldoen、PMIC 32k 门控、GPIO5 mux、12.288 MHz MCLK 下仍 NACK；分离 I2C 读写与 100 kHz 速率测试仍 NACK；TFA9890 两颗 revision 0080 可读，MTP0000 不证明校准缺失，因为完整 DSP 时序未运行；官方 TFA 驱动与 machine（I2S0→AIF1，AIF2→左右 TFA，48k/16bit/stereo）已编译但声卡不可用，没有写 MTP 或绕过扬声器保护；旧 MIUI 内核的 RAM 实验白屏且无 USB，保留日志也没有得到成功的音频参考，用户反馈官方 MIUI 曾正常发声 | docs/STATUS.md、docs/ISSUES.md、docs/INSTALL.md |
-| 原生显示路径：双 DSI 最终画面与 Niri native 崩溃 | 寄存器读数正确，但用户仍报告日志从屏幕中间开始、右侧内容绕回左边和位置错误，画面坐标、stride、格式与控制台都未验证完。block-linear framebuffer 的 atomic TEST_ONLY 返回 EINVAL，随后 fallback 启动，Mesa/Gallium 内部跳到 PC=0，实测用 GDB 捕获 LR 并匹配库 Build ID。Mesa 25.0.7-2+deb13u1（Build ID `fd7dcad10de8c89211ebe69ae8c8dda302f047d0`）返回偏移 0xd645bc，匹配 Debian 调试符号 `tegra_fence_server_sync`、`src/gallium/drivers/tegra/tegra_context.c:834`，空函数指针来源待确认，不能把定位称为修复；`CONFIG_COREDUMP=y` 但 `CONFIG_ELF_CORE` 关闭，第一次 core 捕获没有生成文件，改用 ARM gdbserver 抓栈；缺失的驱动回调与缓冲协作待修，DMA-BUF、CPU_PREP 和 copy 未测完，不能标注 zero-copy 完成 | docs/STATUS.md、docs/ISSUES.md |
-| Tegra124 硬件编解码与完整 CUDA Runtime | VDE 非标准 tile 布局没有完整格式；libcudart 6.5 error 35（驱动版本不足），真实 NVIDIA 库依赖旧驱动 ABI | docs/STATUS.md、docs/ISSUES.md、SOURCES.md |
-| 蓝牙、摄像头 / OTG / 休眠 | 现代内核的 UART/固件/GPIO、配对与音频待完成；控制器、传感器、VBUS 与恢复链路待适配 | docs/STATUS.md |
-| 调频、热管理与挂起 | 四核上线不代表 CPU DVFS、热管理或 suspend 可用；CPU/GPU 调频与超频保持未启用，当前先处理原生显示和音频发现 | docs/STATUS.md、docs/ISSUES.md、CONTRIBUTING.md |
-| 完整桌面 rootfs 迁移、分区扩容与 32 GB / 其他 GPT | 新规范化脚本只覆盖核心 APP 路线，扩展方案没有重新验收过的自动教程，GPT 未重分区；其他容量需要先自行调整安装计划、initramfs 布局检查与引导根分区 | docs/INSTALL.md |
-| 充电电量计与关机充电 | 电量计偶有跳变；最小 Linux 充电模式不是 SoC 完全断电；完全关机充电状态机仍有改进空间 | docs/STATUS.md、docs/ISSUES.md |
-| 大文件与 U-Boot 尾块传输 | 限速与固定块减少了卡住，根因没有彻底确认 | docs/ISSUES.md |
-| 正式发布就绪度与上游依赖 | 没有提供声称「所有功能可用」的通用镜像；`new_brand_end_to_end_tested=false`，改名后没有重新刷机验收，静态与交叉编译验证不等于可一键刷入；GK20A 微码、BCM4354 无线固件、TFA DSP 参数需自行合法提取，上游下载仍需网络，产物哈希由开发者自己计算 | docs/INSTALL.md、docs/RELEASES.md、docs/VALIDATION.md、LICENSE-NOTES.md、manifests/repos.lock.json |
+见 [剩余任务表](docs/TODO.md)。内置双扬声器、前后摄 V4L2 连续预览、播放器与动态壁纸的 H.264 硬解已完成，具体测试范围见 [实机状态](docs/STATUS.md)。
 
 ## 已解决的问题
 
